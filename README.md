@@ -124,4 +124,5 @@ The app is deployed on **GitHub Pages** via `.github/workflows/deploy.yml`, whic
 ## Known limitations
 
 - The live demo depends on the shared Railway API being up; if it is down you'll see the app's error states (which is also a feature demo).
+- GitHub Pages deep links (e.g. `/login` opened directly) are served by the copied `404.html`, so they return an HTTP 404 **status** while rendering the app correctly in the browser. Hosts like Vercel/Netlify avoid that via server rewrites; the configs are included.
 - `localStorage` is used for the session token and chat cache — fine for this task's scope, but tokens in `localStorage` would be replaced by httpOnly cookies in production.
