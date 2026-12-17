@@ -9,9 +9,11 @@ import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
+const ROUTER_BASENAME = import.meta.env.VITE_BASE_PATH ?? '/'
+
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={ROUTER_BASENAME}>
       <AuthProvider>
         <Routes>
           <Route element={<Layout />}>
